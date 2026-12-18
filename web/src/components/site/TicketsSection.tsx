@@ -12,7 +12,7 @@ export function TicketsSection() {
         <header className="site-section-head">
           <h2 className="site-section-title">Билеты</h2>
           <p className="site-section-lead">
-            «{FILM.title}» в кинотеатрах КАРО с {FILM.premiere}. Возраст {FILM.age}.
+            С {FILM.premiere} в КАРО · {FILM.age}
           </p>
         </header>
         <a

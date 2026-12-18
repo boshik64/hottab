@@ -6,7 +6,7 @@ export function CharactersSection() {
       <div className="site-section-inner">
         <header className="site-section-head">
           <h2 className="site-section-title">Персонажи</h2>
-          <p className="site-section-lead">Герои новой сказки — с официального постера.</p>
+          <p className="site-section-lead">Главные герои фильма.</p>
         </header>
 
         <ul className="cast-row">

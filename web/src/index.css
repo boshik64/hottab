@@ -1228,12 +1228,16 @@
   background: color-mix(in srgb, #0b1224 55%, transparent);
   color: var(--color-gold);
   backdrop-filter: blur(8px);
+  min-height: 2.65rem;
+  font-size: 0.92rem;
+  opacity: 0.9;
 }
 
 .btn-outline-gold:hover {
   border-color: var(--color-gold);
   background: color-mix(in srgb, var(--color-gold) 14%, transparent);
   transform: translateY(-1px);
+  opacity: 1;
 }
 
 .btn-primary-gold {
@@ -1246,6 +1250,42 @@
 .btn-primary-gold:hover {
   filter: brightness(1.05);
   transform: translateY(-1px);
+}
+
+.btn-adventure {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 3.85rem;
+  padding: 0.95rem 1.35rem;
+  border-radius: 1rem;
+  border: 2px solid #ffe29a;
+  background: linear-gradient(180deg, #ffe08a 0%, #e8b84a 55%, #c9922e 100%);
+  color: #141c33;
+  font-weight: 800;
+  font-size: clamp(1.15rem, 4.2vw, 1.35rem);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 1px rgba(255, 226, 154, 0.35),
+    0 14px 36px rgba(0, 0, 0, 0.45),
+    0 0 42px rgba(232, 197, 106, 0.35);
+  transition:
+    transform 0.18s ease,
+    filter 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.btn-adventure:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px) scale(1.01);
+  box-shadow:
+    0 0 0 1px rgba(255, 226, 154, 0.5),
+    0 18px 42px rgba(0, 0, 0, 0.5),
+    0 0 56px rgba(232, 197, 106, 0.45);
 }
 
 .btn-play-icon {
@@ -1386,8 +1426,15 @@
 
   .hero-cta-stack {
     margin: 1.35rem 0 0;
-    max-width: 300px;
-    gap: 0.7rem;
+    max-width: 340px;
+    width: 340px;
+    gap: 0.75rem;
+  }
+
+  .btn-adventure {
+    min-height: 4.15rem;
+    font-size: 1.28rem;
+    padding: 1.05rem 1.5rem;
   }
 
   .btn-outline-gold,
@@ -1528,12 +1575,8 @@
   color: var(--color-ink);
 }
 
-.world-kp-link {
-  display: inline-block;
-  margin-top: 1.25rem;
-  color: var(--color-gold);
-  font-weight: 600;
-  text-underline-offset: 0.25em;
+.world-facts-compact {
+  margin: 0 0 2rem;
 }
 
 .world-lore {

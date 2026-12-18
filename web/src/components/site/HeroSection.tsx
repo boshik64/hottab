@@ -33,17 +33,16 @@ export function HeroSection({ onTrailer, onStart }: Props) {
               e.currentTarget.src = '/assets/landing/logo-film.png'
             }}
           />
-          <p className="hero-tagline">{FILM.tagline}</p>
           <p className="hero-meta">
             В кино {FILM.premiere} · {FILM.age}
           </p>
           <div className="hero-cta-stack">
+            <button type="button" className="btn-adventure" onClick={onStart}>
+              Начать приключение
+            </button>
             <button type="button" className="btn-outline-gold" onClick={onTrailer}>
               <span className="btn-play-icon" aria-hidden />
               Смотреть трейлер
-            </button>
-            <button type="button" className="btn-primary-gold" onClick={onStart}>
-              Начать приключение
             </button>
           </div>
         </div>
