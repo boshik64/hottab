@@ -3,7 +3,7 @@ import { ChoiceScreen } from '@/components/game/ChoiceScreen'
 import { HairHuntScreen } from '@/components/game/HairHuntScreen'
 import { MagicScreen } from '@/components/game/MagicScreen'
 import { ResultScreen } from '@/components/game/ResultScreen'
-import { StartScreen } from '@/components/game/StartScreen'
+import { MarketingSite } from '@/components/site/MarketingSite'
 import { track } from '@/lib/analytics'
 import {
   CHAR,
@@ -16,25 +16,25 @@ import {
   type PredictionId,
 } from '@/lib/game-data'
 
-type Step = 'start' | 'choice' | 'hairs' | 'magic' | 'result'
+type Step = 'site' | 'choice' | 'hairs' | 'magic' | 'result'
 
-/** DEV-only deep-link: ?step=magic|result */
+/** DEV-only deep-link: ?step=magic|result|choice|hairs */
 function initialPreview(): {
   step: Step
   itemId: ItemId | null
   prediction: Prediction | null
 } {
   if (!import.meta.env.DEV) {
-    return { step: 'start', itemId: null, prediction: null }
+    return { step: 'site', itemId: null, prediction: null }
   }
-  const step = new URLSearchParams(window.location.search).get('step') as Step | null
-  if (step === 'hairs' || step === 'magic') {
+  const step = new URLSearchParams(window.location.search).get('step') as Step | 'start' | null
+  if (step === 'hairs' || step === 'magic' || step === 'choice') {
     return { step, itemId: 'jug', prediction: null }
   }
   if (step === 'result') {
     return { step, itemId: 'jug', prediction: PREDICTIONS.money }
   }
-  return { step: 'start', itemId: null, prediction: null }
+  return { step: 'site', itemId: null, prediction: null }
 }
 
 export function LandingPage() {
@@ -67,7 +67,6 @@ export function LandingPage() {
         img.decoding = 'async'
         img.src = src
       }
-      // Prefetch magic video (webm first — легче)
       const video = document.createElement('video')
       video.preload = 'auto'
       video.muted = true
@@ -92,6 +91,7 @@ export function LandingPage() {
     track({ event: 'game_start' })
     setStep('choice')
     track({ event: 'choice_screen_view' })
+    window.scrollTo({ top: 0 })
   }
 
   function handleSelect(id: ItemId) {
@@ -123,14 +123,22 @@ export function LandingPage() {
   function goHome() {
     setItemId(null)
     setPrediction(null)
-    setStep('start')
+    setStep('site')
     window.scrollTo({ top: 0 })
+  }
+
+  if (step === 'site') {
+    return (
+      <main className="stage stage-marketing">
+        <div className="noise" aria-hidden />
+        <MarketingSite onStart={handleStart} />
+      </main>
+    )
   }
 
   return (
     <main className="stage">
       <div className="noise" aria-hidden />
-      {step === 'start' && <StartScreen onStart={handleStart} onHome={goHome} />}
       {step === 'choice' && <ChoiceScreen onSelect={handleSelect} onHome={goHome} />}
       {step === 'hairs' && (
         <HairHuntScreen onComplete={handleHairsDone} onHome={goHome} />

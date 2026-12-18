@@ -81,6 +81,13 @@ hottab/
 ## Аналитика (свои события → `server/data/store.json`)
 `landing_view` · `game_start` · `choice_screen_view` · `item_selected` · `hair_hunt_view` · `hair_catch` · `hair_miss` · `hairs_collected` · `magic_screen_view` · `magic_activate` · `result_view` · `share_click` · `card_download` · `replay_click` · `ticket_cta_click`
 
+## Эксперимент: cinematic landing
+Ветка `experiment/cinematic-landing` — витрина фильма + игра:
+- Хедер КАРО + навигация Главная / Мир / Персонажи / Билеты
+- Hero: фон Москва↔Сахара, лого фильма, «Смотреть трейлер» + «Начать приключение»
+- Мир / персонажи из публичных источников + вырезы с постера (`web/public/assets/landing/`)
+- Билеты → `karofilm.ru/film/16727`
+
 ## Открыто / TODO
 - [ ] Домен и деплой на `*.karofilm.ru` (позже)
 - [x] Подставить готовую анимацию магии (`magic-activate.{webm,mp4}`)
