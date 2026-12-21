@@ -34,7 +34,7 @@ export function TrailerModal({ open, onClose }: Props) {
           <iframe
             src={TRAILER_EMBED}
             title="Трейлер фильма Хоттабыч"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock"
             allowFullScreen
           />
         </div>

@@ -1,7 +1,8 @@
 import { TICKET_URL } from '@/lib/game-data'
 
-export const TRAILER_URL = 'https://www.youtube.com/watch?v=R3Q6ljUgY9s'
-export const TRAILER_EMBED = 'https://www.youtube.com/embed/R3Q6ljUgY9s?autoplay=1&rel=0'
+export const TRAILER_URL = 'https://vk.ru/video-23482289_456246519'
+export const TRAILER_EMBED =
+  'https://vk.ru/video_ext.php?oid=-23482289&id=456246519&hash=a315c3b5f124f1e7&hd=4'
 
 export const FILM = {
   title: 'Хоттабыч',
