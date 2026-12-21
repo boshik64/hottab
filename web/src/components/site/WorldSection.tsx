@@ -1,6 +1,12 @@
-import { FILM, STILLS } from '@/lib/film-data'
+import { FilmCarousel } from '@/components/site/FilmCarousel'
+import { FILM, type FilmFrame } from '@/lib/film-data'
 
-export function WorldSection() {
+type Props = {
+  stillsPaused?: boolean
+  onOpenStill: (frames: FilmFrame[], index: number) => void
+}
+
+export function WorldSection({ stillsPaused, onOpenStill }: Props) {
   return (
     <section id="world" className="site-section world-section">
       <div className="site-section-inner">
@@ -30,13 +36,7 @@ export function WorldSection() {
           </div>
         </dl>
 
-        <div className="world-stills" aria-label="Кадры и постеры">
-          {STILLS.map((still) => (
-            <figure key={still.src} className="world-still">
-              <img src={still.src} alt={still.alt} loading="lazy" decoding="async" />
-            </figure>
-          ))}
-        </div>
+        <FilmCarousel paused={stillsPaused} onOpen={onOpenStill} />
       </div>
     </section>
   )

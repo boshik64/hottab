@@ -3,9 +3,10 @@ import { CharactersSection } from '@/components/site/CharactersSection'
 import { HeroSection } from '@/components/site/HeroSection'
 import { SiteHeader } from '@/components/site/SiteHeader'
 import { TicketsSection } from '@/components/site/TicketsSection'
+import { StillLightbox } from '@/components/site/StillLightbox'
 import { TrailerModal } from '@/components/site/TrailerModal'
 import { WorldSection } from '@/components/site/WorldSection'
-import { FILM } from '@/lib/film-data'
+import { FILM, type FilmFrame } from '@/lib/film-data'
 
 type Props = {
   onStart: () => void
@@ -14,6 +15,13 @@ type Props = {
 export function MarketingSite({ onStart }: Props) {
   const [trailerOpen, setTrailerOpen] = useState(false)
   const [activeId, setActiveId] = useState('home')
+  const [stillView, setStillView] = useState<{ frames: FilmFrame[]; index: number } | null>(
+    null,
+  )
+
+  const openStill = useCallback((frames: FilmFrame[], index: number) => {
+    setStillView({ frames, index })
+  }, [])
 
   const scrollTo = useCallback((id: string) => {
     const el = document.getElementById(id)
@@ -43,11 +51,14 @@ export function MarketingSite({ onStart }: Props) {
 
   return (
     <div className="marketing-site">
-      <div className="site-header-wrap">
+      <div className={`site-header-wrap${activeId === 'home' ? ' is-over-hero' : ' is-solid'}`}>
         <SiteHeader activeId={activeId} onNavigate={scrollTo} />
       </div>
       <HeroSection onTrailer={() => setTrailerOpen(true)} onStart={onStart} />
-      <WorldSection />
+      <WorldSection
+        stillsPaused={Boolean(stillView) || trailerOpen}
+        onOpenStill={openStill}
+      />
       <CharactersSection />
       <TicketsSection />
       <footer className="site-footer">
@@ -56,6 +67,14 @@ export function MarketingSite({ onStart }: Props) {
         </p>
       </footer>
       <TrailerModal open={trailerOpen} onClose={() => setTrailerOpen(false)} />
+      {stillView ? (
+        <StillLightbox
+          frames={stillView.frames}
+          index={stillView.index}
+          onClose={() => setStillView(null)}
+          onIndex={(index) => setStillView((current) => (current ? { ...current, index } : current))}
+        />
+      ) : null}
     </div>
   )
 }

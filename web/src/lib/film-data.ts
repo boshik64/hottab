@@ -19,7 +19,7 @@ export const FILM = {
   composer: 'Кирилл Бородулев',
   ticketUrl: TICKET_URL,
   synopsis:
-    'Новогодняя Москва встречается с Сахарой: школьник Волька освобождает джинна Хоттабыча — и вместе им предстоит разобраться с желаниями и найти его дочь.',
+    'Новогодняя Москва встречается с пустыней: школьник Волька, непросто переживающий развод родителей, случайно освобождает заколдованного джинна Хоттабыча, который мечтает стать человеком и найти свою дочь. Их жизни неожиданно связываются одной «волей» — и теперь им вместе предстоит разобраться со своими желаниями, обрести настоящих друзей, сразиться с могущественным колдуном из прошлого, и самое сложное — повзрослеть.',
 } as const
 
 export type CastMember = {
@@ -68,24 +68,102 @@ export const CAST: CastMember[] = [
   },
 ]
 
-export const STILLS = [
+export type FilmFrame = {
+  id: string
+  thumb: string
+  src: string
+  alt: string
+  width: number
+  height: number
+}
+
+export const FILM_FRAMES: FilmFrame[] = [
   {
-    src: '/assets/landing/stills/trailer-frame.jpg',
-    alt: 'Кадр из трейлера «Хоттабыч»',
+    id: 'dune',
+    thumb: '/assets/landing/frames/frame-01-sm.webp',
+    src: '/assets/landing/frames/frame-01.webp',
+    alt: 'Волька спускается по песчаной дюне',
+    width: 1024,
+    height: 428,
   },
   {
-    src: '/assets/landing/stills/teaser-frame.jpg',
-    alt: 'Кадр из тизера «Хоттабыч»',
+    id: 'wreck',
+    thumb: '/assets/landing/frames/frame-02-sm.webp',
+    src: '/assets/landing/frames/frame-02.webp',
+    alt: 'Герои у обломков самолёта в пустыне',
+    width: 1024,
+    height: 428,
   },
   {
-    src: '/assets/landing/stills/poster-6x3.jpg',
-    alt: 'Постер: Москва и Сахара',
+    id: 'dynamo',
+    thumb: '/assets/landing/frames/frame-03-sm.webp',
+    src: '/assets/landing/frames/frame-03.webp',
+    alt: 'Толпа в хоккейной форме на пыльной улице',
+    width: 1024,
+    height: 428,
   },
   {
-    src: '/assets/landing/stills/carpet-banner.jpg',
-    alt: 'Ковёр Хоттабыча — в кино 1 января 2027',
+    id: 'bazaar-guard',
+    thumb: '/assets/landing/frames/frame-04-sm.webp',
+    src: '/assets/landing/frames/frame-04.webp',
+    alt: 'Волька среди стражи восточного города',
+    width: 1024,
+    height: 428,
   },
-] as const
+  {
+    id: 'sunset-street',
+    thumb: '/assets/landing/frames/frame-05-sm.webp',
+    src: '/assets/landing/frames/frame-05.webp',
+    alt: 'Двое идут по улице в закатном свете',
+    width: 1024,
+    height: 428,
+  },
+  {
+    id: 'pool-arch',
+    thumb: '/assets/landing/frames/frame-06-sm.webp',
+    src: '/assets/landing/frames/frame-06.webp',
+    alt: 'Бассейн у арки с видом на пустыню',
+    width: 1024,
+    height: 428,
+  },
+  {
+    id: 'caravan',
+    thumb: '/assets/landing/frames/frame-07-sm.webp',
+    src: '/assets/landing/frames/frame-07.webp',
+    alt: 'Караван с хоккеистами и воинами пустыни',
+    width: 1024,
+    height: 428,
+  },
+  {
+    id: 'dunes-lookout',
+    thumb: '/assets/landing/frames/frame-08-sm.webp',
+    src: '/assets/landing/frames/frame-08.webp',
+    alt: 'Девушка смотрит на море песчаных дюн',
+    width: 1024,
+    height: 428,
+  },
+  {
+    id: 'camp',
+    thumb: '/assets/landing/frames/frame-09-sm.webp',
+    src: '/assets/landing/frames/frame-09.webp',
+    alt: 'Волька в лагере среди пустыни',
+    width: 1024,
+    height: 428,
+  },
+]
+
+export function shuffleFrames(frames: readonly FilmFrame[]): FilmFrame[] {
+  const next = [...frames]
+  for (let i = next.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    const current = next[i]
+    const swap = next[j]
+    if (!current || !swap) continue
+    next[i] = swap
+    next[j] = current
+  }
+  return next
+}
 
 export const NAV = [
   { id: 'home', label: 'Главная' },
